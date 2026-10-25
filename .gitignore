@@ -8,36 +8,65 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+app-example/
 
-# Native
+# Native & Build Output
+android/
+ios/
+/android
+/ios
 .kotlin/
 *.orig.*
+*.aab
+*.apk
+*.xapk
+*.ipa
+modules/**/.gradle/
+modules/**/build/
+modules/**/.cxx/
+
+# Keystores & Signing
 *.jks
 *.keystore
+release.keystore
+key.properties
 *.p8
 *.p12
 *.key
 *.mobileprovision
+*.pem
+*service-account*.json
+play-service-account*.json
 
 # Metro
 .metro-health-check*
 
-# debug
+# debug & logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.log
 
-# macOS
+# macOS & Windows
 .DS_Store
-*.pem
+Thumbs.db
+ehthumbs.db
+
+# IDE & editors
+.idea/
+.vscode/
+*.swp
+*.swo
 
 # local env files
 .env
 .env*.local
+.env.*
+!.env.example
+
+# python / scripts
+__pycache__/
+*.py[cod]
 
 # typescript
 *.tsbuildinfo
-
-# generated native folders
-/ios
-/android
