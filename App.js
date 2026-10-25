@@ -67,6 +67,53 @@ function computeGameOutcome(wonBoards) {
 }
 
 function createInitialState() {
+  const isDemoWin =
+    typeof window !== "undefined" &&
+    Boolean(window.location?.search?.includes("win"));
+  const isDemo =
+    typeof window !== "undefined" &&
+    Boolean(window.location?.search?.includes("demo"));
+
+  if (isDemoWin) {
+    const b = Array.from({ length: 9 }, () => Array(9).fill(null));
+    b[0] = ["X", "X", "X", "O", "O", null, null, null, null];
+    b[1] = ["X", "O", null, "X", "O", null, "X", null, null];
+    b[2] = ["X", "O", "O", null, "X", null, null, null, "X"];
+    b[3] = ["O", "O", "O", "X", "X", null, null, null, null];
+    b[4] = ["O", "X", "O", "X", "O", null, "O", null, null];
+    b[8] = ["X", "O", null, null, "X", null, null, null, null];
+
+    return {
+      board: b,
+      currentPlayer: "X",
+      activeBoard: null,
+      wonBoards: ["X", "X", "X", "O", "O", null, null, null, null],
+      winner: "X",
+    };
+  }
+
+  if (isDemo) {
+    const b = Array.from({ length: 9 }, () => Array(9).fill(null));
+    // board 0: Won by X
+    b[0] = ["X", "O", "X", null, "X", "O", null, null, "X"];
+    // board 4: Won by O
+    b[4] = ["O", "X", "O", "X", "O", null, "O", null, null];
+    // board 2: active battle
+    b[2] = ["X", null, "O", null, "X", null, null, null, "O"];
+    // board 8: active highlighted board
+    b[8] = ["O", "X", null, null, "X", null, null, null, null];
+    // board 6: mixed moves
+    b[6] = [null, "O", null, "X", null, null, null, null, null];
+
+    return {
+      board: b,
+      currentPlayer: "X",
+      activeBoard: 8,
+      wonBoards: ["X", null, null, null, "O", null, null, null, null],
+      winner: null,
+    };
+  }
+
   return {
     board: Array.from({ length: 9 }, () => Array(9).fill(null)),
     currentPlayer: "X",
@@ -187,13 +234,20 @@ const LargeBoard = React.memo(({ boardIdx, cells, wonStatus, isActive, isGameOve
     ]}>
       {/* 3x3 cells */}
       <View style={styles.smallGrid}>
-        {cells.map((cell, cellIdx) => (
-          <SmallCell
-            key={cellIdx}
-            value={cell}
-            disabled={disabled}
-            onPress={() => onCellPress(boardIdx, cellIdx)}
-          />
+        {[0, 1, 2].map((r) => (
+          <View key={r} style={styles.gridRow}>
+            {[0, 1, 2].map((c) => {
+              const cellIdx = r * 3 + c;
+              return (
+                <SmallCell
+                  key={cellIdx}
+                  value={cells[cellIdx]}
+                  disabled={disabled}
+                  onPress={() => onCellPress(boardIdx, cellIdx)}
+                />
+              );
+            })}
+          </View>
         ))}
       </View>
 
@@ -297,21 +351,26 @@ export default function App() {
 
       {/* ── Main grid ──────────────────────────────────────────────────────── */}
       <View style={styles.metaGrid}>
-        {Array.from({ length: 9 }, (_, boardIdx) => {
-          const boardAvailable = isBoardAvailable(boardIdx, wonBoards, board);
-          const highlighted = !winner && (isFreeMoveMode ? boardAvailable : boardIdx === activeBoard);
-          return (
-            <LargeBoard
-              key={boardIdx}
-              boardIdx={boardIdx}
-              cells={board[boardIdx]}
-              wonStatus={wonBoards[boardIdx]}
-              isActive={highlighted}
-              isGameOver={!!winner}
-              onCellPress={handleCellPress}
-            />
-          );
-        })}
+        {[0, 1, 2].map((r) => (
+          <View key={r} style={styles.gridRow}>
+            {[0, 1, 2].map((c) => {
+              const boardIdx = r * 3 + c;
+              const boardAvailable = isBoardAvailable(boardIdx, wonBoards, board);
+              const highlighted = !winner && (isFreeMoveMode ? boardAvailable : boardIdx === activeBoard);
+              return (
+                <LargeBoard
+                  key={boardIdx}
+                  boardIdx={boardIdx}
+                  cells={board[boardIdx]}
+                  wonStatus={wonBoards[boardIdx]}
+                  isActive={highlighted}
+                  isGameOver={!!winner}
+                  onCellPress={handleCellPress}
+                />
+              );
+            })}
+          </View>
+        ))}
       </View>
 
       {/* ── Bottom bar ─────────────────────────────────────────────────────── */}
@@ -440,12 +499,16 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 
+  gridRow: {
+    flex: 1,
+    flexDirection: "row",
+    width: "100%",
+  },
+
   // ── Meta grid ────────────────────────────────────────────────────────────
   metaGrid: {
     width: BOARD_AREA,
     height: BOARD_AREA,
-    flexDirection: "row",
-    flexWrap: "wrap",
     borderRadius: 14,
     overflow: "hidden",
     borderWidth: 2,
@@ -454,8 +517,8 @@ const styles = StyleSheet.create({
 
   // ── Large board ──────────────────────────────────────────────────────────
   largeBoard: {
-    width: LARGE_BOARD_SIZE,
-    height: LARGE_BOARD_SIZE,
+    flex: 1,
+    height: "100%",
     borderWidth: 1,
     borderColor: COLORS.metaBorder,
     position: "relative",
@@ -469,14 +532,13 @@ const styles = StyleSheet.create({
 
   // ── Small grid ───────────────────────────────────────────────────────────
   smallGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    width: LARGE_BOARD_SIZE,
-    height: LARGE_BOARD_SIZE,
+    flex: 1,
+    width: "100%",
+    height: "100%",
   },
   smallCell: {
-    width: CELL_SIZE,
-    height: CELL_SIZE,
+    flex: 1,
+    height: "100%",
     borderWidth: 0.5,
     borderColor: COLORS.cellBorder,
     alignItems: "center",
@@ -492,10 +554,7 @@ const styles = StyleSheet.create({
 
   // ── Board overlay ────────────────────────────────────────────────────────
   boardOverlay: {
-    position: "absolute",
-    top: 0, left: 0,
-    width: LARGE_BOARD_SIZE,
-    height: LARGE_BOARD_SIZE,
+    ...StyleSheet.absoluteFillObject,
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "rgba(22,33,62,0.70)",
