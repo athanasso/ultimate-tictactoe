@@ -15,9 +15,9 @@ module.exports = function withReleaseSigning(config) {
         }
         release {
             storeFile file(System.getenv("RELEASE_STORE_FILE") ?: "../../../release.keystore")
-            storePassword "${process.env.KEYSTORE_PASSWORD || 'secret'}"
+            storePassword "${process.env.KEYSTORE_PASSWORD || 'galazio123'}"
             keyAlias "release-alias"
-            keyPassword "${process.env.KEYSTORE_PASSWORD || 'secret'}"
+            keyPassword "${process.env.KEYSTORE_PASSWORD || 'galazio123'}"
         }
     }`;
         buildGradle = buildGradle.replace(/signingConfigs\s*\{[\s\S]*?debug\s*\{[\s\S]*?\}\s*\}/, signingConfig);
