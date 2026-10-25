@@ -24,14 +24,11 @@ import {
   Dimensions,
 } from "react-native";
 
-// Ad initialization & UMP consent (safe for Expo Go)
-let mobileAdsInit = null;
-let AdsConsentModule = null;
-try {
-  const ads = require('react-native-google-mobile-ads');
-  mobileAdsInit = ads.default;
-  AdsConsentModule = ads.AdsConsent;
-} catch {}
+// Ad initialization & UMP consent (safe for Expo Go & Web)
+const adsHelper = require('./ads');
+const mobileAdsInit = adsHelper.default;
+const AdsConsentModule = adsHelper.AdsConsent;
+
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
