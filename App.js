@@ -415,9 +415,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.bg,
     alignItems: "center",
-    justifyContent: "space-between",
-    paddingTop: 14,
-    paddingBottom: 14,
+    justifyContent: "center",
+    gap: 22,
+    paddingTop: 24,
+    paddingBottom: 24,
   },
 
   // ── Header ──────────────────────────────────────────────────────────────
