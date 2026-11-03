@@ -1,0 +1,9 @@
+{
+  "packageName": "com.athanasso.ultimatetictactoe",
+  "slug": "ultimatetictactoe",
+  "en": {
+    "title": "Ultimate Tic-Tac-Toe: Strategy",
+    "shortDescription": "Strategic 9x9 Ultimate Tic-Tac-Toe: win local boards to take the big grid!",
+    "fullDescription": "Elevate classic Tic-Tac-Toe into a deep tactical board game with Ultimate Tic-Tac-Toe!\n\nUnlike standard Tic-Tac-Toe which always ends in a draw, Ultimate Tic-Tac-Toe consists of a 3x3 grid of 3x3 local boards (81 squares total). The cell you choose dictates where your opponent must play next — creating fascinating strategic depth.\n\n🎯 KEY FEATURES:\n\n✦ 9X9 NESTED BOARD STRATEGY\nEvery move directs your opponent into a specific sub-board. Force your rival into unfavorable positions while building 3-in-a-row sequences across the overarching macro board.\n\n✦ WILDCARD & TACTICAL DEPTH\nIf your move sends the opponent to a board that is already won or full, they gain a free wildcard move anywhere on the grid!\n\n✦ LOCAL 2-PLAYER PASS & PLAY\nChallenge friends and family on a single device with seamless turn indicators and visual highlight markers.\n\n✦ SMART AI OPPONENTS\nPractice your tactics against bots of varying intelligence levels, from casual to advanced strategic algorithms.\n\n✦ SLEEK MODERN DARK INTERFACE\nClean board ergonomics, clear highlighting of active boards, and haptic confirmation on every move.\n\n🔒 Privacy Policy: https://athanasopoulos.is-a.dev/privacy-policy/ultimatetictactoe/\n📧 Support: manos.athanasopoulos99@gmail.com"
+  }
+}
